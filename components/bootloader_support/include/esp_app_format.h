@@ -107,6 +107,23 @@ typedef struct {
                                  * is appended after this (and the simple hash is included in the signed data). */
 } __attribute__((packed))  esp_image_header_t;
 
+typedef struct elf64_ehdr {
+	unsigned char e_ident[16];
+	uint16_t e_type;
+	uint16_t e_machine;
+	uint32_t e_version;
+	uint64_t e_entry;
+	uint64_t e_phoff;
+	uint64_t e_shoff;
+	uint32_t e_flags;
+	uint16_t e_ehsize;
+	uint16_t e_phentsize;
+	uint16_t e_phnum;
+	uint16_t e_shentsize;
+	uint16_t e_shnum;
+	uint16_t e_shstrndx;
+} __attribute__((packed)) elf64_ehdr;
+
 /** @cond */
 ESP_STATIC_ASSERT(sizeof(esp_image_header_t) == 24, "binary image header should be 24 bytes");
 /** @endcond */
